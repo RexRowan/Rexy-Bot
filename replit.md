@@ -4,10 +4,12 @@
 A basic Discord bot with command handling capabilities. The bot connects to Discord using the Replit Discord integration and responds to user commands.
 
 ## Recent Changes
-- **October 30, 2025**: Initial project setup
+- **October 30, 2025**: Initial project setup and MVP completion
   - Installed Node.js 20
-  - Set up Discord integration for authentication
-  - Created basic bot structure with command handling
+  - Created Discord bot with command handling system
+  - Implemented three basic commands: !ping, !help, !info
+  - Fixed ESM module compatibility (replaced require() with import)
+  - Added comprehensive README with setup and troubleshooting instructions
 
 ## Project Architecture
 - **Language**: Node.js 20 with ES modules
