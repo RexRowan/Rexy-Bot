@@ -4,9 +4,13 @@ A simple Discord bot with basic command handling capabilities.
 
 ## Features
 
+### Text Commands (Prefix: `!`)
 - **Ping Command** (`!ping`) - Check bot latency and response time
 - **Help Command** (`!help`) - Display all available commands
 - **Info Command** (`!info`) - Show bot information and statistics
+
+### Slash Commands
+- **Badge Command** (`/badge`) - Learn how to claim the Discord Active Developer Badge
 
 ## Setup Instructions
 
@@ -34,10 +38,12 @@ A simple Discord bot with basic command handling capabilities.
 1. Go to "OAuth2" → "URL Generator"
 2. Select the following scopes:
    - `bot`
+   - `applications.commands` (for slash commands)
 3. Select the following bot permissions:
    - Send Messages
    - Read Messages/View Channels
    - Read Message History
+   - Use Slash Commands
 4. Copy the generated URL and open it in your browser
 5. Select your server and authorize the bot
 
@@ -67,9 +73,25 @@ This usually means:
 
 ## Commands
 
+### Text Commands (use `!` prefix)
 - `!ping` - Check bot response time and API latency
 - `!help` - Display all available commands
 - `!info` - Show bot information (uptime, server count, versions)
+
+### Slash Commands (use `/` prefix)
+- `/badge` - Get information about claiming the Discord Active Developer Badge
+
+## 🏆 Active Developer Badge
+
+This bot includes a slash command that helps you qualify for Discord's **Active Developer Badge**! 
+
+**How to get the badge:**
+1. Use the `/badge` command in any server where your bot is present
+2. Wait 24 hours after using the command
+3. Visit the [Active Developer Portal](https://discord.com/developers/active-developer)
+4. Select your application and claim your badge!
+
+The badge will appear on your Discord profile once claimed.
 
 ## Next Steps
 

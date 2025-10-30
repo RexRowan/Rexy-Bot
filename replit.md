@@ -7,8 +7,10 @@ A basic Discord bot with command handling capabilities. The bot connects to Disc
 - **October 30, 2025**: Initial project setup and MVP completion
   - Installed Node.js 20
   - Created Discord bot with command handling system
-  - Implemented three basic commands: !ping, !help, !info
+  - Implemented three text commands: !ping, !help, !info
   - Fixed ESM module compatibility (replaced require() with import)
+  - Added slash command support with /badge command
+  - Added Active Developer Badge feature
   - Added comprehensive README with setup and troubleshooting instructions
 
 ## Project Architecture
@@ -19,9 +21,14 @@ A basic Discord bot with command handling capabilities. The bot connects to Disc
 
 ## Current Features
 - Bot connection to Discord server
-- Basic command handling system
-- Commands: `!ping`, `!help`, `!info`
+- Text command handling system (prefix: `!`)
+  - `!ping` - Check latency
+  - `!help` - Show available commands
+  - `!info` - Display bot information
+- Slash command support
+  - `/badge` - Active Developer Badge information
 - Message event handling
+- Interaction handling for slash commands
 - Error handling and logging
 
 ## Structure
