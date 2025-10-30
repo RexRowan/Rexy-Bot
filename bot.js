@@ -1,4 +1,28 @@
-import { Client, GatewayIntentBits, version as discordVersion } from 'discord.js';
+import { Client, GatewayIntentBits, REST, Routes, version as discordVersion } from 'discord.js';
+
+async function registerSlashCommands(client, token) {
+  const commands = [
+    {
+      name: 'badge',
+      description: 'Learn how to get the Discord Active Developer Badge'
+    }
+  ];
+
+  const rest = new REST({ version: '10' }).setToken(token);
+
+  try {
+    console.log('🔄 Registering slash commands...');
+    
+    await rest.put(
+      Routes.applicationCommands(client.user.id),
+      { body: commands }
+    );
+    
+    console.log('✅ Slash commands registered successfully!');
+  } catch (error) {
+    console.error('❌ Error registering slash commands:', error);
+  }
+}
 
 async function createDiscordBot() {
   const token = process.env.DISCORD_BOT_TOKEN;
@@ -17,11 +41,49 @@ async function createDiscordBot() {
 
   const PREFIX = '!';
 
-  client.once('ready', () => {
+  client.once('ready', async () => {
     console.log(`✅ Bot is online and ready!`);
     console.log(`📝 Logged in as ${client.user.tag}`);
     console.log(`🤖 Bot is in ${client.guilds.cache.size} server(s)`);
     console.log(`💬 Command prefix: ${PREFIX}`);
+    
+    await registerSlashCommands(client, token);
+  });
+
+  client.on('interactionCreate', async (interaction) => {
+    if (!interaction.isChatInputCommand()) return;
+
+    if (interaction.commandName === 'badge') {
+      await interaction.reply({
+        embeds: [{
+          color: 0x5865F2,
+          title: '🏆 Active Developer Badge',
+          description: 'Congratulations on building your Discord bot!\n\nYou can now claim the **Active Developer Badge** on Discord.',
+          fields: [
+            {
+              name: '📋 How to Claim',
+              value: '1. Go to [Discord Developer Portal](https://discord.com/developers/active-developer)\n2. Select your application\n3. Click "Claim Badge"\n4. The badge will appear on your profile!',
+              inline: false
+            },
+            {
+              name: '✅ Requirements',
+              value: '• Have an active bot with slash commands\n• Use the slash command in a server\n• Wait 24 hours after command usage',
+              inline: false
+            },
+            {
+              name: '💡 Tip',
+              value: 'This bot already has slash commands! Just use `/badge` and wait 24 hours, then claim your badge.',
+              inline: false
+            }
+          ],
+          footer: {
+            text: 'Built with Discord.js',
+            icon_url: 'https://discord.js.org/static/logo.svg'
+          },
+          timestamp: new Date().toISOString()
+        }]
+      });
+    }
   });
 
   client.on('messageCreate', async (message) => {
